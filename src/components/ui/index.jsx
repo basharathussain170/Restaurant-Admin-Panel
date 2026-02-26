@@ -1,0 +1,146 @@
+import { MdSearch } from 'react-icons/md'
+
+// ─── SECTION TITLE ───────────────────────────────────────
+export const SectionTitle = ({ title }) => (
+  <div className="mb-6">
+    <h1 style={{ fontFamily: 'Cinzel, serif', fontSize: 22, fontWeight: 700, color: '#111', letterSpacing: '0.04em', textTransform: 'capitalize' }}>
+      {title}
+    </h1>
+    <div style={{ height: 2, background: 'linear-gradient(to right, #D4820A, #F5A623 40%, transparent)', marginTop: 6 }} />
+  </div>
+)
+
+// ─── CIRCULAR STAT CARD ──────────────────────────────────
+export const StatCard = ({ icon: Icon, label, value, color = '#E85D75' }) => {
+  const r = 36
+  const circ = 2 * Math.PI * r
+  const dash = circ * 0.75
+
+  return (
+    <div style={{ background: '#F5F0E8', borderRadius: 14, padding: '20px 24px', display: 'flex', alignItems: 'center', gap: 18, flex: 1, minWidth: 200 }}>
+      <div style={{ position: 'relative', width: 88, height: 88, flexShrink: 0 }}>
+        <svg width="88" height="88" viewBox="0 0 88 88" style={{ position: 'absolute', top: 0, left: 0 }}>
+          <circle cx="44" cy="44" r={r} fill="none" stroke="#e0e0e0" strokeWidth="7" />
+          <circle cx="44" cy="44" r={r} fill="none" stroke={color} strokeWidth="7"
+            strokeLinecap="round"
+            strokeDasharray={circ}
+            strokeDashoffset={circ - dash}
+            transform="rotate(-90 44 44)"
+          />
+        </svg>
+        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <Icon size={22} style={{ color }} />
+        </div>
+      </div>
+      <div>
+        <div style={{ fontFamily: 'Cinzel, serif', fontSize: 11, letterSpacing: '0.08em', color: '#888', textTransform: 'uppercase' }}>{label}</div>
+        <div style={{ fontFamily: 'Lato, sans-serif', fontSize: 30, fontWeight: 700, color: '#111', marginTop: 2 }}>{value}</div>
+      </div>
+    </div>
+  )
+}
+
+// ─── SEARCH BAR ──────────────────────────────────────────
+export const SearchBar = ({ value, onChange, placeholder = 'Search' }) => (
+  <div style={{ position: 'relative', width: 280 }}>
+    <input
+      type="text"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+      placeholder={placeholder}
+      style={{ width: '100%', background: '#F0EBE1', border: 'none', borderRadius: 8, padding: '10px 36px 10px 14px', fontSize: 13, color: '#444', outline: 'none', fontFamily: 'Lato, sans-serif' }}
+    />
+    <MdSearch size={20} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', color: '#aaa' }} />
+  </div>
+)
+
+// ─── ACTION BUTTON ───────────────────────────────────────
+export const ActionButton = ({ label, onClick }) => (
+  <button
+    onClick={onClick}
+    style={{ background: '#F5DFA0', color: '#8B6200', border: '1px solid #D4820A', borderRadius: 8, padding: '10px 16px', fontFamily: 'Cinzel, serif', fontSize: 12, fontWeight: 600, cursor: 'pointer', letterSpacing: '0.05em', textTransform: 'capitalize', whiteSpace: 'nowrap', transition: 'opacity 0.2s' }}
+    onMouseEnter={(e) => e.currentTarget.style.opacity = '0.85'}
+    onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
+  >
+    + {label}
+  </button>
+)
+
+// ─── TABLE HEADER ────────────────────────────────────────
+export const TableHeader = ({ columns }) => (
+  <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, 1fr)`, background: '#D4820A', borderRadius: '10px 10px 0 0' }}>
+    {columns.map((col, i) => (
+      <div key={i} style={{ padding: '12px 16px', color: '#fff', fontFamily: 'Cinzel, serif', fontSize: 11, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'capitalize' }}>
+        {col}
+      </div>
+    ))}
+  </div>
+)
+
+// ─── TABLE ROW ───────────────────────────────────────────
+export const TableRow = ({ cells, index }) => (
+  <div
+    style={{ display: 'grid', gridTemplateColumns: `repeat(${cells.length}, 1fr)`, borderBottom: '1px solid #f0f0f0', background: index % 2 === 0 ? '#FAFAFA' : '#F7F4EF' }}
+  >
+    {cells.map((cell, i) => (
+      <div key={i} style={{ padding: '12px 16px', fontSize: 13, color: '#555', fontFamily: 'Lato, sans-serif' }}>
+        {cell}
+      </div>
+    ))}
+  </div>
+)
+
+// ─── EMPTY STATE ─────────────────────────────────────────
+export const EmptyState = ({ message }) => (
+  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', fontFamily: 'Cinzel, serif', fontSize: 16, fontWeight: 600, color: '#999', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+    {message}
+  </div>
+)
+
+// ─── PAGINATION ──────────────────────────────────────────
+export const Pagination = ({ currentPage = 1, totalPages = 1, onPageChange }) => (
+  <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginTop: 16 }}>
+    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+      <button
+        key={page}
+        onClick={() => onPageChange?.(page)}
+        style={{ width: 32, height: 32, background: page === currentPage ? '#D4820A' : '#F0EBE1', color: page === currentPage ? '#fff' : '#555', borderRadius: 6, border: 'none', cursor: 'pointer', fontSize: 13, fontWeight: 700 }}
+      >
+        {page}
+      </button>
+    ))}
+  </div>
+)
+
+// ─── TABS ────────────────────────────────────────────────
+export const Tabs = ({ tabs, active, onChange }) => (
+  <div style={{ display: 'flex', gap: 24, borderBottom: '1px solid #e0e0e0' }}>
+    {tabs.map((tab) => (
+      <button
+        key={tab}
+        onClick={() => onChange(tab)}
+        style={{ paddingBottom: 8, fontFamily: 'Cinzel, serif', fontSize: 13, fontWeight: 600, cursor: 'pointer', border: 'none', background: 'transparent', color: active === tab ? '#D4820A' : '#999', borderBottom: active === tab ? '2px solid #D4820A' : '2px solid transparent', letterSpacing: '0.05em', textTransform: 'capitalize', transition: 'all 0.2s' }}
+      >
+        {tab}
+      </button>
+    ))}
+  </div>
+)
+
+// ─── LOADING SPINNER ─────────────────────────────────────
+export const Spinner = () => (
+  <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}>
+    <div style={{ width: 36, height: 36, border: '3px solid #F0EBE1', borderTop: '3px solid #D4820A', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+    <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+  </div>
+)
+
+// ─── TOAST NOTIFICATION ──────────────────────────────────
+export const Toast = ({ message, type = 'error' }) => {
+  if (!message) return null
+  return (
+    <div style={{ position: 'fixed', bottom: 30, left: '50%', transform: 'translateX(-50%)', background: type === 'success' ? '#10B981' : '#D4820A', color: '#fff', padding: '10px 24px', borderRadius: 10, fontSize: 13, zIndex: 1000, fontFamily: 'Lato, sans-serif', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}>
+      {message}
+    </div>
+  )
+}
