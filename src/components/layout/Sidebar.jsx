@@ -111,6 +111,8 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
         )}
       </div>
 
+    
+
       {/* ── Navigation ── */}
       <nav style={{ flex: 1, overflowY: "auto", padding: 8 }}>
         {NAV_ITEMS.map((item) => {
@@ -134,11 +136,12 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                   border: "none",
                   cursor: "pointer",
                   background: active ? "#D4820A" : "transparent",
-                  color: active ? "#fff" : "#555",
+                  color: active ? "#fff" : "#000",
                   textAlign: "left",
                   transition: "all 0.2s",
                   fontFamily: "Cinzel, serif",
-                  fontSize: 13,
+                  fontSize: 15,
+                  fontWeight: 900,
                   letterSpacing: "0.04em",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
@@ -151,7 +154,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                 }}
               >
                 <Icon
-                  size={20}
+                  size={25}
                   style={{ flexShrink: 0, color: active ? "#fff" : "#666" }}
                 />
                 {!collapsed && (
@@ -184,10 +187,11 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                             border: "none",
                             cursor: "pointer",
                             background: childActive ? "#D4820A" : "transparent",
-                            color: childActive ? "#fff" : "#666",
+                            color: childActive ? "#fff" : "#000",
                             textAlign: "left",
                             fontFamily: "Cinzel, serif",
-                            fontSize: 12,
+                            fontSize: 15,
+                            fontWeight: 800,
                             letterSpacing: "0.04em",
                             transition: "all 0.2s",
                           }}
@@ -201,7 +205,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                           }}
                         >
                           <ChildIcon
-                            size={16}
+                            size={18}
                             style={{
                               flexShrink: 0,
                               color: childActive ? "#fff" : "#888",
@@ -235,14 +239,14 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
             border: "none",
             cursor: "pointer",
             fontFamily: "Cinzel, serif",
-            fontSize: 13,
+            fontSize: 18,
             fontWeight: 600,
             overflow: "hidden",
             whiteSpace: "nowrap",
           }}
           title={collapsed ? "Notifications" : ""}
         >
-          <MdNotifications size={20} style={{ flexShrink: 0 }} />
+          <MdNotifications size={23} style={{ flexShrink: 0 }} />
           {!collapsed && <span>Notifications</span>}
         </button>
       </div>
