@@ -4,6 +4,8 @@ import Dashboard from './components/pages/Dashboard'
 import Menu, { Category, FoodItems } from './components/pages/Menu'
 import Blogs from './components/pages/Blogs'
 import Gallery from './components/pages/Gallery'
+import AddGallery from './components/pages/AddGallery'
+import AddBlog from "./components/pages/AddBlog";
 import {
   Bookings, Catering, Orders, Customers,
   SubUsers, Payment, GenerateQR, MyProfile
@@ -33,7 +35,8 @@ function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/profile" element={<MyProfile />} />
           <Route path="/logout" element={<Navigate to="/" replace />} />
-
+          <Route path="/gallery/add" element={<AddGallery />} />
+          <Route path="/blogs/add" element={<AddBlog />} />
           {/* 404 fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

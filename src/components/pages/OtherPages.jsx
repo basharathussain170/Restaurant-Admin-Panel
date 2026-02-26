@@ -267,28 +267,86 @@ export const GenerateQR = () => {
 
 // ─── MY PROFILE ──────────────────────────────────────────
 export const MyProfile = () => {
-  const [profile, setProfile] = useState({ name: 'Admin User', email: 'admin@secondwife.com' })
+  const [profile, setProfile] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    // authService.getProfile().then(setProfile).catch(console.error)
+    // 🔥 Simulate API loading (same pattern as other pages)
+    const fetch = async () => {
+      try {
+        // FUTURE BACKEND:
+        // const res = await authService.getProfile()
+        // setProfile(res)
+
+        setTimeout(() => {
+          setProfile({
+            name: 'Admin User',
+            email: 'admin@secondwife.com',
+          })
+        }, 1200)
+      } catch (err) {
+        console.error(err)
+      } finally {
+        setTimeout(() => setLoading(false), 1200)
+      }
+    }
+
+    fetch()
   }, [])
 
   return (
     <div>
       <SectionTitle title="My Profile" />
-      <div style={{ background: '#F5F0E8', borderRadius: 14, padding: 24 }}>
-        <div style={{ display: 'flex', gap: 20, alignItems: 'center', marginBottom: 20 }}>
-          <div style={{ width: 72, height: 72, background: '#D4820A', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontFamily: 'Cinzel, serif', fontWeight: 700, fontSize: 28 }}>
-            {profile.name?.[0] || 'A'}
-          </div>
-          <div>
-            <div style={{ fontFamily: 'Cinzel, serif', fontSize: 18, fontWeight: 600 }}>{profile.name}</div>
-            <div style={{ fontSize: 13, color: '#888', marginTop: 2 }}>{profile.email}</div>
-          </div>
-        </div>
-        <button style={{ background: '#D4820A', color: '#fff', padding: '10px 24px', borderRadius: 10, fontFamily: 'Cinzel, serif', fontWeight: 600, fontSize: 13, cursor: 'pointer', border: 'none' }}>
-          Edit Profile
-        </button>
+
+      <div style={{ background: '#F5F0E8', borderRadius: 14, padding: 24, minHeight: 260 }}>
+        {loading ? (
+          <Spinner />
+        ) : (
+          <>
+            <div style={{ display: 'flex', gap: 20, alignItems: 'center', marginBottom: 20 }}>
+              <div style={{
+                width: 72,
+                height: 72,
+                background: '#D4820A',
+                borderRadius: '50%',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#fff',
+                fontFamily: 'Cinzel, serif',
+                fontWeight: 700,
+                fontSize: 28
+              }}>
+                {profile?.name?.[0] || 'A'}
+              </div>
+
+              <div>
+                <div style={{ fontFamily: 'Cinzel, serif', fontSize: 18, fontWeight: 600 }}>
+                  {profile?.name}
+                </div>
+                <div style={{ fontSize: 13, color: '#888', marginTop: 2 }}>
+                  {profile?.email}
+                </div>
+              </div>
+            </div>
+
+            <button
+              style={{
+                background: '#D4820A',
+                color: '#fff',
+                padding: '10px 24px',
+                borderRadius: 10,
+                fontFamily: 'Cinzel, serif',
+                fontWeight: 600,
+                fontSize: 13,
+                cursor: 'pointer',
+                border: 'none'
+              }}
+            >
+              Edit Profile
+            </button>
+          </>
+        )}
       </div>
     </div>
   )

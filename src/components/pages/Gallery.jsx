@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { MdDelete } from 'react-icons/md'
+import { useNavigate } from 'react-router-dom'
 import { SectionTitle, ActionButton, Spinner } from '../ui'
 import { mockGallery } from '../../services/mockData'
 // import { galleryService } from '../../services'
@@ -7,7 +8,7 @@ import { mockGallery } from '../../services/mockData'
 const Gallery = () => {
   const [images, setImages] = useState([])
   const [loading, setLoading] = useState(true)
-
+   const navigate = useNavigate()
   useEffect(() => {
     const fetch = async () => {
       try {
@@ -36,7 +37,10 @@ const Gallery = () => {
     <div>
       <SectionTitle title="Gallery" />
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 20 }}>
-        <ActionButton label="Add New Images/Videos" onClick={() => {}} />
+         <ActionButton
+  label="Add New Images/Videos"
+  onClick={() => navigate('/gallery/add')}
+/>
       </div>
 
       {loading ? <Spinner /> : (
