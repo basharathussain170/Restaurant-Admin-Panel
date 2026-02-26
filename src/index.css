@@ -24,3 +24,53 @@ body {
   background: #D4820A;
   border-radius: 4px;
 }
+
+
+/* ===== TOOLBAR HOVER EFFECT ===== */
+
+.ql-toolbar button:hover {
+  background: #f3f4f6;
+  border-radius: 6px;
+}
+
+/* ACTIVE TOOLBAR BUTTON */
+.ql-toolbar button.ql-active {
+  background: #D4820A !important;
+  color: #fff !important;
+  border-radius: 6px;
+}
+
+/* ICON COLOR */
+.ql-toolbar button svg {
+  color: #333;
+}
+
+/* FONT DROPDOWN STYLE */
+.ql-toolbar .ql-picker {
+  font-family: Cinzel, serif;
+  font-size: 13px;
+}
+
+.ql-toolbar .ql-picker:hover {
+  background: #f3f4f6;
+  border-radius: 6px;
+}
+
+/* TOOLBAR SPACING */
+.ql-toolbar.ql-snow {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+}
+
+/* EDITOR CONTAINER */
+.ql-container.ql-snow {
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  min-height: 320px;
+}
+
+/* CHECKLIST ICON STYLE */
+.ql-toolbar .ql-list[value="check"]::before {
+  font-size: 16px;
+}
