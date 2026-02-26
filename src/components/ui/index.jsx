@@ -381,5 +381,3 @@ export const Toast = ({ message, type = "error" }) => {
     </div>
   )
 }
-
-
