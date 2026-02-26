@@ -10,6 +10,7 @@ import {
   Bookings, Catering, Orders, Customers,
   SubUsers, Payment, GenerateQR, MyProfile
 } from './components/pages/OtherPages'
+import MenuPage from './components/pages/MenuPage'
 
 function App() {
   return (
@@ -19,7 +20,9 @@ function App() {
           <Route path="/" element={<Dashboard />} />
 
           {/* Menu */}
-          <Route path="/menu" element={<Navigate to="/menu/category" replace />} />
+          {/* <Route path="/menu" element={<Navigate to="/menu/category" replace />} /> */}
+          <Route path="/menu" element={<MenuPage />} />
+
           <Route path="/menu/category" element={<Category />} />
           <Route path="/menu/food-items" element={<FoodItems />} />
 
