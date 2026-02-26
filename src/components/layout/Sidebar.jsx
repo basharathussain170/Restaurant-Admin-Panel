@@ -110,15 +110,15 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                   gap: 12, padding: '10px 12px', borderRadius: 10,
                   marginBottom: 2, border: 'none', cursor: 'pointer',
                   background: active ? '#D4820A' : 'transparent',
-                  color: active ? '#fff' : '#555',
+                  color: active ? '#fff' : '#000',
                   textAlign: 'left', transition: 'all 0.2s',
-                  fontFamily: 'Cinzel, serif', fontSize: 13,
+                  fontFamily: 'Cinzel, serif', fontSize: 15, fontWeight: 900, 
                   letterSpacing: '0.04em', whiteSpace: 'nowrap', overflow: 'hidden',
                 }}
                 onMouseEnter={(e) => { if (!active) e.currentTarget.style.background = '#FFF8ED' }}
                 onMouseLeave={(e) => { if (!active) e.currentTarget.style.background = 'transparent' }}
               >
-                <Icon size={20} style={{ flexShrink: 0, color: active ? '#fff' : '#666' }} />
+                <Icon size={25} style={{ flexShrink: 0, color: active ? '#fff' : '#666' }} />
                 {!collapsed && <span style={{ textTransform: 'capitalize' }}>{item.label}</span>}
               </button>
 
@@ -137,14 +137,14 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                           gap: 10, padding: '8px 12px', borderRadius: 8,
                           marginBottom: 2, border: 'none', cursor: 'pointer',
                           background: childActive ? '#D4820A' : 'transparent',
-                          color: childActive ? '#fff' : '#666',
+                          color: childActive ? '#fff' : '#000',
                           textAlign: 'left', fontFamily: 'Cinzel, serif',
-                          fontSize: 12, letterSpacing: '0.04em', transition: 'all 0.2s',
+                         fontSize: 15, fontWeight: 800,  letterSpacing: '0.04em', transition: 'all 0.2s',
                         }}
                         onMouseEnter={(e) => { if (!childActive) e.currentTarget.style.background = '#FFF8ED' }}
                         onMouseLeave={(e) => { if (!childActive) e.currentTarget.style.background = 'transparent' }}
                       >
-                        <ChildIcon size={16} style={{ flexShrink: 0, color: childActive ? '#fff' : '#888' }} />
+                        <ChildIcon size={18} style={{ flexShrink: 0, color: childActive ? '#fff' : '#888' }} />
                         <span style={{ textTransform: 'capitalize' }}>{child.label}</span>
                       </button>
                     )
@@ -159,10 +159,10 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       {/* ── Notifications ── */}
       <div style={{ padding: 12, borderTop: '1px solid #f0f0f0' }}>
         <button
-          style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, background: '#10B981', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'Cinzel, serif', fontSize: 13, fontWeight: 600, overflow: 'hidden', whiteSpace: 'nowrap' }}
+          style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, background: '#10B981', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'Cinzel, serif', fontSize: 18, fontWeight: 600, overflow: 'hidden', whiteSpace: 'nowrap' }}
           title={collapsed ? 'Notifications' : ''}
         >
-          <MdNotifications size={20} style={{ flexShrink: 0 }} />
+          <MdNotifications size={23} style={{ flexShrink: 0 }} />
           {!collapsed && <span>Notifications</span>}
         </button>
       </div>
