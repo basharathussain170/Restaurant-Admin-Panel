@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { MdRestaurant, MdCalendarMonth, MdPeople } from 'react-icons/md'
+import { FaUser } from "react-icons/fa6";
 import { SectionTitle, StatCard, Spinner } from '../ui'
 import { mockDashboard } from '../../services/mockData'
 // import { dashboardService } from '../../services'  // Uncomment when backend ready
@@ -57,7 +58,7 @@ const Dashboard = () => {
         {feedback.map((fb) => (
           <div key={fb.id} style={{ background: '#FAFAFA', border: '1px solid #eee', borderRadius: 14, padding: '16px 20px', display: 'flex', gap: 16 }}>
             <div style={{ width: 48, height: 48, background: '#E8D5F0', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: 22 }}>
-              👤
+              <FaUser />
             </div>
             <div>
               <div style={{ fontFamily: 'Cinzel, serif', fontSize: 13, fontWeight: 600, marginBottom: 2 }}>{fb.name}</div>
