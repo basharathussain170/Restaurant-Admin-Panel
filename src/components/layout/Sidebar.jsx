@@ -125,99 +125,49 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                 onClick={() => handleNav(item)}
                 title={collapsed ? item.label : ""}
                 style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "10px 12px",
-                  borderRadius: 10,
-                  marginBottom: 5,
-                  border: "none",
-                  cursor: "pointer",
-                  background: active ? "#D4820A" : "transparent",
-                  color: active ? "#fff" : "#000",
-                  textAlign: "left",
-                  transition: "all 0.2s",
-                  fontFamily: "Cinzel, serif",
-                  fontSize: 15,
-                  fontWeight: 900,
-                  letterSpacing: "0.04em",
-                  whiteSpace: "nowrap",
-                  overflow: "hidden",
-                }}
-                onMouseEnter={(e) => {
-                  if (!active) e.currentTarget.style.background = "#FFF8ED";
-                }}
-                onMouseLeave={(e) => {
-                  if (!active) e.currentTarget.style.background = "transparent";
+                  width: '100%', display: 'flex', alignItems: 'center',
+                  gap: 12, padding: '10px 12px', borderRadius: 10,
+                  marginBottom: 2, border: 'none', cursor: 'pointer',
+                  background: active ? '#D4820A' : 'transparent',
+                  color: active ? '#fff' : '#000',
+                  textAlign: 'left', transition: 'all 0.2s',
+                  fontFamily: 'Cinzel, serif', fontSize: 15, fontWeight: 900, 
+                  letterSpacing: '0.04em', whiteSpace: 'nowrap', overflow: 'hidden',
                 }}
               >
-                <Icon
-                  size={25}
-                  style={{ flexShrink: 0, color: active ? "#fff" : "#000" }}
-                />
-                {!collapsed && (
-                  <span style={{ textTransform: "capitalize" }}>
-                    {item.label}
-                  </span>
-                )}
+                <Icon size={25} style={{ flexShrink: 0, color: active ? '#fff' : '#666' }} />
+                {!collapsed && <span style={{ textTransform: 'capitalize' }}>{item.label}</span>}
               </button>
 
               {/* Sub menu */}
-              {!collapsed &&
-                item.children &&
-                (isExpanded || isActive(item.path)) && (
-                  <div style={{ paddingLeft: 16, marginBottom: 4 }}>
-                    {item.children.map((child) => {
-                      const childActive = location.pathname === child.path;
-                      const ChildIcon = child.icon;
-                      return (
-                        <button
-                          key={child.path}
-                          onClick={() => navigate(child.path)}
-                          style={{
-                            width: "100%",
-                            display: "flex",
-                            alignItems: "center",
-                            gap: 10,
-                            padding: "8px 12px",
-                            borderRadius: 8,
-                            marginBottom: 2,
-                            border: "none",
-                            cursor: "pointer",
-                            background: childActive ? "#D4820A" : "transparent",
-                            color: childActive ? "#fff" : "#000",
-                            textAlign: "left",
-                            fontFamily: "Cinzel, serif",
-                            fontSize: 15,
-                            fontWeight: 800,
-                            letterSpacing: "0.04em",
-                            transition: "all 0.2s",
-                          }}
-                          onMouseEnter={(e) => {
-                            if (!childActive)
-                              e.currentTarget.style.background = "#FFF8ED";
-                          }}
-                          onMouseLeave={(e) => {
-                            if (!childActive)
-                              e.currentTarget.style.background = "transparent";
-                          }}
-                        >
-                          <ChildIcon
-                            size={18}
-                            style={{
-                              flexShrink: 0,
-                              color: childActive ? "#fff" : "#000",
-                            }}
-                          />
-                          <span style={{ textTransform: "capitalize" }}>
-                            {child.label}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
+              {!collapsed && item.children && (isExpanded || isActive(item.path)) && (
+                <div style={{ paddingLeft: 16, marginBottom: 4 }}>
+                  {item.children.map((child) => {
+                    const childActive = location.pathname === child.path
+                    const ChildIcon = child.icon
+                    return (
+                      <button
+                        key={child.path}
+                        onClick={() => navigate(child.path)}
+                        style={{
+                          width: '100%', display: 'flex', alignItems: 'center',
+                          gap: 10, padding: '8px 12px', borderRadius: 8,
+                          marginBottom: 2, border: 'none', cursor: 'pointer',
+                          background: childActive ? '#D4820A' : 'transparent',
+                          color: childActive ? '#fff' : '#000',
+                          textAlign: 'left', fontFamily: 'Cinzel, serif',
+                         fontSize: 15, fontWeight: 800,  letterSpacing: '0.04em', transition: 'all 0.2s',
+                        }}
+                        onMouseEnter={(e) => { if (!childActive) e.currentTarget.style.background = '#FFF8ED' }}
+                        onMouseLeave={(e) => { if (!childActive) e.currentTarget.style.background = 'transparent' }}
+                      >
+                        <ChildIcon size={18} style={{ flexShrink: 0, color: childActive ? '#fff' : '#888' }} />
+                        <span style={{ textTransform: 'capitalize' }}>{child.label}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           );
         })}
@@ -226,24 +176,8 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
       {/* ── Notifications ── */}
       <div style={{ padding: 12, borderTop: "1px solid #f0f0f0" }}>
         <button
-          style={{
-            width: "100%",
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-            padding: "10px 12px",
-            borderRadius: 10,
-            background: "#10B981",
-            color: "#fff",
-            border: "none",
-            cursor: "pointer",
-            fontFamily: "Cinzel, serif",
-            fontSize: 18,
-            fontWeight: 600,
-            overflow: "hidden",
-            whiteSpace: "nowrap",
-          }}
-          title={collapsed ? "Notifications" : ""}
+          style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px', borderRadius: 10, background: '#10B981', color: '#fff', border: 'none', cursor: 'pointer', fontFamily: 'Cinzel, serif', fontSize: 18, fontWeight: 600, overflow: 'hidden', whiteSpace: 'nowrap' }}
+          title={collapsed ? 'Notifications' : ''}
         >
           <MdNotifications size={23} style={{ flexShrink: 0 }} />
           {!collapsed && <span>Notifications</span>}
