@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LuChevronsLeft, LuChevronsRight } from "react-icons/lu";
 import logo from "../../image/logo.png";
+
 import {
   MdShoppingCart,
   MdPeople,

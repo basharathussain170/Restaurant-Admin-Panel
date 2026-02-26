@@ -314,20 +314,48 @@ export const Tabs = ({ tabs, active, onChange }) => (
 
 // ─── LOADING SPINNER ─────────────────────────────────────
 export const Spinner = () => (
-  <div style={{ display: "flex", justifyContent: "center", padding: "40px" }}>
-    <div
+ <div
       style={{
-        width: 36,
-        height: 36,
-        border: "3px solid #F0EBE1",
-        borderTop: "3px solid #D4820A",
-        borderRadius: "50%",
-        animation: "spin 0.8s linear infinite",
+        width: "100%",
+        height: 260,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
       }}
-    />
-    <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-  </div>
-);
+    >
+      <div
+        style={{
+          width: 70,
+          height: 70,
+          background: "#111",
+          borderRadius: 18,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div
+          style={{
+            width: 34,
+            height: 34,
+            border: "4px solid #fff",
+            borderTop: "4px solid transparent",
+            borderRadius: "50%",
+            animation: "spin 1s linear infinite",
+          }}
+        />
+      </div>
+
+      <style>
+        {`
+          @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+          }
+        `}
+      </style>
+    </div>
+)
 
 // ─── TOAST NOTIFICATION ──────────────────────────────────
 export const Toast = ({ message, type = "error" }) => {
@@ -351,5 +379,7 @@ export const Toast = ({ message, type = "error" }) => {
     >
       {message}
     </div>
-  );
-};
+  )
+}
+
+
