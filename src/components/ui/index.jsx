@@ -3,7 +3,7 @@ import { MdSearch } from "react-icons/md";
 
 // ─── SECTION TITLE ───────────────────────────────────────
 export const SectionTitle = ({ title }) => (
-  <div className="mb-6">
+  <div className="mb-6 mt-6">
     <h1
       style={{
         fontFamily: "Cinzel, serif",
