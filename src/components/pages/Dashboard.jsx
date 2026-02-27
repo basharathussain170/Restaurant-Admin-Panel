@@ -68,6 +68,8 @@ const Dashboard = () => {
           </div>
         ))}
       </div>
+
+      <SectionTitle title="Customer Insights" />
     </div>
   )
 }
