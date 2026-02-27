@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { MdSearch } from "react-icons/md";
 
 // ─── SECTION TITLE ───────────────────────────────────────
@@ -28,9 +29,15 @@ export const SectionTitle = ({ title }) => (
 
 // ─── CIRCULAR STAT CARD ──────────────────────────────────
 export const StatCard = ({ icon: Icon, label, value, color = "#E85D75" }) => {
-  const r = 40;
+  const r = 46;
   const circ = 2 * Math.PI * r;
   const dash = circ * 0.75;
+  const [animated, setAnimated] = useState(false);  // ← ADD
+
+  useEffect(() => {
+    const timer = setTimeout(() => setAnimated(true), 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <div
@@ -46,33 +53,34 @@ export const StatCard = ({ icon: Icon, label, value, color = "#E85D75" }) => {
       }}
     >
       <div
-        style={{ position: "relative", width: 88, height: 88, flexShrink: 0 }}
+        style={{ position: "relative", width: 110, height: 110, flexShrink: 0 }}
       >
         <svg
-          width="88"
-          height="88"
-          viewBox="0 0 88 88"
+          width="110"
+          height="110"
+          viewBox="0 0 110 110"
           style={{ position: "absolute", top: 0, left: 0 }}
         >
           <circle
-            cx="44"
-            cy="44"
+            cx="55"
+            cy="55"
             r={r}
             fill="none"
             stroke="#e0e0e0"
-            strokeWidth="9"
+            strokeWidth="10"
           />
           <circle
-            cx="44"
-            cy="44"
+            cx="55"
+            cy="55"
             r={r}
             fill="none"
             stroke={color}
-            strokeWidth="9"
+            strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={circ}
-            strokeDashoffset={circ - dash}
-            transform="rotate(-90 44 44)"
+            strokeDashoffset={animated ? circ - dash : circ} // ← CHANGE
+            transform="rotate(-90 55 55)"
+            style={{ transition: "stroke-dashoffset 1.2s ease" }} // ← ADD
           />
         </svg>
         <div
@@ -84,32 +92,20 @@ export const StatCard = ({ icon: Icon, label, value, color = "#E85D75" }) => {
             justifyContent: "center",
           }}
         >
-          <Icon size={22} style={{ color }} />
+          <Icon size={28} style={{ color }} />
         </div>
       </div>
 
-      <div className="flex flex-col justify-center items-center">
+      <div className="flex flex-col justify-center items-center text-center">
         <div
-          style={{
-            fontFamily: "Cinzel, serif",
-            fontSize: 15,
-            letterSpacing: "0.08em",
-            color: "#000",
-            textTransform: "uppercase",
-            whiteSpace: "normal", // Fit na ho to next line
-          }}
+          className="text-sm font-medium uppercase tracking-widest text-black break-all w-full"
+          style={{ fontFamily: "Cinzel, serif" }}
         >
           {label}
         </div>
-
         <div
-          style={{
-            fontFamily: "Lato, sans-serif",
-            fontSize: 18,
-            fontWeight: 600,
-            color: "#000",
-            marginTop: 2,
-          }}
+          className="text-lg font-semibold text-gray-700 mt-0.5"
+          style={{ fontFamily: "Lato, sans-serif" }}
         >
           {value}
         </div>
@@ -314,10 +310,21 @@ export const Tabs = ({ tabs, active, onChange }) => (
 
 // ─── LOADING SPINNER ─────────────────────────────────────
 export const Spinner = () => (
- <div
+  <div
+    style={{
+      width: "100%",
+      height: 260,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+    }}
+  >
+    <div
       style={{
-        width: "100%",
-        height: 260,
+        width: 70,
+        height: 70,
+        background: "#111",
+        borderRadius: 18,
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -325,37 +332,26 @@ export const Spinner = () => (
     >
       <div
         style={{
-          width: 70,
-          height: 70,
-          background: "#111",
-          borderRadius: 18,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
+          width: 34,
+          height: 34,
+          border: "4px solid #fff",
+          borderTop: "4px solid transparent",
+          borderRadius: "50%",
+          animation: "spin 1s linear infinite",
         }}
-      >
-        <div
-          style={{
-            width: 34,
-            height: 34,
-            border: "4px solid #fff",
-            borderTop: "4px solid transparent",
-            borderRadius: "50%",
-            animation: "spin 1s linear infinite",
-          }}
-        />
-      </div>
+      />
+    </div>
 
-      <style>
-        {`
+    <style>
+      {`
           @keyframes spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
           }
         `}
-      </style>
-    </div>
-)
+    </style>
+  </div>
+);
 
 // ─── TOAST NOTIFICATION ──────────────────────────────────
 export const Toast = ({ message, type = "error" }) => {
@@ -379,5 +375,5 @@ export const Toast = ({ message, type = "error" }) => {
     >
       {message}
     </div>
-  )
-}
+  );
+};
