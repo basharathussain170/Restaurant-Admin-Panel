@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { LuChevronsLeft, LuChevronsRight } from "react-icons/lu";
 import logo from "../../image/logo.png";
-import { MdInfoOutline } from "react-icons/md"; // ← NEW
+import { MdInfoOutline } from "react-icons/md";
 
 import {
   MdShoppingCart,
@@ -52,7 +52,6 @@ const NAV_ITEMS = [
 // ─────────────────────────────────────────────────────────
 const LogoutModal = ({ onCancel, onConfirm }) => (
   <>
-    {/* Backdrop - click karne pe modal close */}
     <div
       onClick={onCancel}
       style={{
@@ -62,8 +61,6 @@ const LogoutModal = ({ onCancel, onConfirm }) => (
         zIndex: 999,
       }}
     />
-
-    {/* Modal Box */}
     <div
       style={{
         position: "fixed",
@@ -83,12 +80,9 @@ const LogoutModal = ({ onCancel, onConfirm }) => (
         justifyContent: "center",
       }}
     >
-      {/* Info Icon */}
       <div style={{ marginBottom: 12 }}>
         <MdInfoOutline size={40} style={{ color: "#E85D75" }} />
       </div>
-
-      {/* Title */}
       <h2
         style={{
           fontFamily: "Cinzel, serif",
@@ -101,8 +95,6 @@ const LogoutModal = ({ onCancel, onConfirm }) => (
       >
         Log Out
       </h2>
-
-      {/* Message */}
       <p
         style={{
           fontFamily: "Cinzel, serif",
@@ -115,8 +107,6 @@ const LogoutModal = ({ onCancel, onConfirm }) => (
       >
         Are you sure you want to log out?
       </p>
-
-      {/* Buttons */}
       <div style={{ display: "flex", justifyContent: "center", gap: 32 }}>
         <button
           onClick={onCancel}
@@ -159,13 +149,233 @@ const LogoutModal = ({ onCancel, onConfirm }) => (
 );
 
 // ─────────────────────────────────────────────────────────
+// Notification Panel Component
+// ─────────────────────────────────────────────────────────
+const NotificationPanel = ({ isOpen, onClose, notifications, onMarkRead }) => {
+  // Close on Escape key
+  useEffect(() => {
+    const handleKey = (e) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
+  return (
+    <>
+      {/* Overlay */}
+      <div
+        onClick={onClose}
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "rgba(0,0,0,0.35)",
+          zIndex: 1001,
+          opacity: isOpen ? 1 : 0,
+          pointerEvents: isOpen ? "all" : "none",
+          transition: "opacity 0.3s ease",
+        }}
+      />
+
+      {/* Slide-in Panel */}
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          right: 0,
+          height: "100vh",
+          width: 420,
+          maxWidth: "95vw",
+          background: "#fff",
+          zIndex: 1002,
+          boxShadow: "-6px 0 32px rgba(0,0,0,0.15)",
+          transform: isOpen ? "translateX(0)" : "translateX(100%)",
+          transition: "transform 0.35s cubic-bezier(0.4, 0, 0.2, 1)",
+          display: "flex",
+          flexDirection: "column",
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "22px 24px 18px",
+            borderBottom: "1px solid #eee",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <span
+              style={{
+                fontFamily: "Cinzel, serif",
+                fontSize: 18,
+                fontWeight: 600,
+                color: "#222",
+                letterSpacing: "0.04em",
+              }}
+            >
+              Notifications
+            </span>
+            {unreadCount > 0 && (
+              <span
+                style={{
+                  background: "#D4820A",
+                  color: "#fff",
+                  borderRadius: 10,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  padding: "2px 8px",
+                  fontFamily: "Lato, sans-serif",
+                }}
+              >
+                {unreadCount}
+              </span>
+            )}
+          </div>
+          <button
+            onClick={onClose}
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: "50%",
+              border: "none",
+              background: "#f5f5f5",
+              color: "#555",
+              fontSize: 16,
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transition: "background 0.2s",
+              fontFamily: "inherit",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "#ffebee";
+              e.currentTarget.style.color = "#c62828";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "#f5f5f5";
+              e.currentTarget.style.color = "#555";
+            }}
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* Body */}
+        <div style={{ flex: 1, overflowY: "auto" }}>
+          {notifications.length === 0 ? (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                height: "100%",
+                gap: 14,
+                padding: 40,
+              }}
+            >
+              <MdNotifications size={60} style={{ color: "#ddd" }} />
+              <span
+                style={{
+                  fontFamily: "Cinzel, serif",
+                  fontSize: 15,
+                  color: "#bbb",
+                  letterSpacing: "0.04em",
+                }}
+              >
+                No Notification Found
+              </span>
+            </div>
+          ) : (
+            notifications.map((n) => (
+              <div
+                key={n.id}
+                onClick={() => onMarkRead(n.id)}
+                style={{
+                  display: "flex",
+                  gap: 14,
+                  padding: "16px 24px",
+                  borderBottom: "1px solid #f5f5f5",
+                  cursor: "pointer",
+                  background: n.read ? "#fff" : "#fffbf0",
+                  borderLeft: n.read ? "3px solid transparent" : "3px solid #D4820A",
+                  transition: "background 0.15s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.background = "#fafafa")}
+                onMouseLeave={(e) =>
+                  (e.currentTarget.style.background = n.read ? "#fff" : "#fffbf0")
+                }
+              >
+                {/* Unread dot */}
+                <div
+                  style={{
+                    width: 10,
+                    height: 10,
+                    borderRadius: "50%",
+                    background: n.read ? "transparent" : "#D4820A",
+                    marginTop: 5,
+                    flexShrink: 0,
+                  }}
+                />
+                <div style={{ flex: 1 }}>
+                  <div
+                    style={{
+                      fontFamily: "Lato, sans-serif",
+                      fontSize: 14,
+                      color: "#333",
+                      lineHeight: 1.5,
+                      marginBottom: 4,
+                    }}
+                  >
+                    {n.message}
+                  </div>
+                  <div
+                    style={{
+                      fontFamily: "Lato, sans-serif",
+                      fontSize: 12,
+                      color: "#aaa",
+                    }}
+                  >
+                    {n.time}
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    </>
+  );
+};
+
+// ─────────────────────────────────────────────────────────
 // Sidebar Component
 // ─────────────────────────────────────────────────────────
 const Sidebar = ({ collapsed, setCollapsed }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const [expandedMenu, setExpandedMenu] = useState("/menu");
-  const [showLogoutModal, setShowLogoutModal] = useState(false); // ← NEW
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+
+  // ── Notification State ──
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState([
+    // Replace with your API data. Empty array = "No Notification Found"
+    // Example entries:
+    // { id: 1, message: "New booking received from Table 4", time: "2 mins ago", read: false },
+    // { id: 2, message: "Order #1023 has been placed", time: "10 mins ago", read: false },
+  ]);
+
+  const unreadCount = notifications.filter((n) => !n.read).length;
+
+  const handleMarkRead = (id) => {
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n))
+    );
+  };
 
   const isActive = (path) => {
     if (path === "/") return location.pathname === "/";
@@ -173,12 +383,10 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
   };
 
   const handleNav = (item) => {
-    // ── Logout click pe modal dikhao ──
     if (item.path === "/logout") {
       setShowLogoutModal(true);
       return;
     }
-
     if (item.children) {
       if (!collapsed)
         setExpandedMenu(expandedMenu === item.path ? null : item.path);
@@ -188,10 +396,8 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
     }
   };
 
-  // ── Logout confirm ──
   const handleLogoutConfirm = () => {
     setShowLogoutModal(false);
-    // Backend ready hone pe ye uncomment karo:
     // localStorage.removeItem('token')
     navigate("/");
   };
@@ -224,11 +430,9 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
           }}
         >
           {collapsed ? (
-            <div>
-              <button onClick={() => setCollapsed(!collapsed)}>
-                <LuChevronsRight size={25} color="#000" />
-              </button>
-            </div>
+            <button onClick={() => setCollapsed(!collapsed)}>
+              <LuChevronsRight size={25} color="#000" />
+            </button>
           ) : (
             <div className="flex justify-around items-center w-full">
               <div>
@@ -278,8 +482,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                     if (!active) e.currentTarget.style.background = "#FFF8ED";
                   }}
                   onMouseLeave={(e) => {
-                    if (!active)
-                      e.currentTarget.style.background = "transparent";
+                    if (!active) e.currentTarget.style.background = "transparent";
                   }}
                 >
                   <Icon
@@ -315,9 +518,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                               marginBottom: 4,
                               border: "none",
                               cursor: "pointer",
-                              background: childActive
-                                ? "#D4820A"
-                                : "transparent",
+                              background: childActive ? "#D4820A" : "transparent",
                               color: childActive ? "#fff" : "#222",
                               textAlign: "left",
                               fontFamily: "Cinzel, serif",
@@ -332,8 +533,7 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
                             }}
                             onMouseLeave={(e) => {
                               if (!childActive)
-                                e.currentTarget.style.background =
-                                  "transparent";
+                                e.currentTarget.style.background = "transparent";
                             }}
                           >
                             <ChildIcon
@@ -356,9 +556,11 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
           })}
         </nav>
 
-        {/* ── Notifications ── */}
+        {/* ── Notifications Button ── */}
         <div style={{ padding: 12, borderTop: "1px solid #f0f0f0" }}>
           <button
+            onClick={() => setNotifOpen(true)}
+            title={collapsed ? "Notifications" : ""}
             style={{
               width: "100%",
               display: "flex",
@@ -375,16 +577,49 @@ const Sidebar = ({ collapsed, setCollapsed }) => {
               fontWeight: 600,
               overflow: "hidden",
               whiteSpace: "nowrap",
+              position: "relative",
             }}
-            title={collapsed ? "Notifications" : ""}
           >
-            <MdNotifications size={23} style={{ flexShrink: 0 }} />
+            <div style={{ position: "relative", flexShrink: 0 }}>
+              <MdNotifications size={23} />
+              {/* Unread badge on icon */}
+              {unreadCount > 0 && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: -5,
+                    right: -5,
+                    background: "#E85D75",
+                    color: "#fff",
+                    borderRadius: "50%",
+                    fontSize: 10,
+                    fontWeight: 700,
+                    width: 16,
+                    height: 16,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: "Lato, sans-serif",
+                  }}
+                >
+                  {unreadCount}
+                </span>
+              )}
+            </div>
             {!collapsed && <span>Notifications</span>}
           </button>
         </div>
       </div>
 
-      {/* ── Logout Modal render ── */}
+      {/* ── Notification Panel ── */}
+      <NotificationPanel
+        isOpen={notifOpen}
+        onClose={() => setNotifOpen(false)}
+        notifications={notifications}
+        onMarkRead={handleMarkRead}
+      />
+
+      {/* ── Logout Modal ── */}
       {showLogoutModal && (
         <LogoutModal
           onCancel={() => setShowLogoutModal(false)}
