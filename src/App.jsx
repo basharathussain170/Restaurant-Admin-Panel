@@ -11,6 +11,8 @@ import {
   SubUsers, Payment, GenerateQR, MyProfile
 } from './components/pages/OtherPages'
 import MenuPage from './components/pages/MenuPage'
+import AddCategory from './components/pages/AddCategory'
+import AddFoodItem from './components/pages/AddFoodItem'
 
 function App() {
   return (
@@ -24,7 +26,9 @@ function App() {
           <Route path="/menu" element={<MenuPage />} />
 
           <Route path="/menu/category" element={<Category />} />
+          <Route path="/menu/category/add" element={<AddCategory />} />
           <Route path="/menu/food-items" element={<FoodItems />} />
+          <Route path="/menu/food-items/add" element={<AddFoodItem />} />
 
           {/* Other pages */}
           <Route path="/generate-qr" element={<GenerateQR />} />
