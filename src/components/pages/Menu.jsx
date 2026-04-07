@@ -10,6 +10,7 @@ export const Category = () => {
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() => {
     const fetch = async () => {
@@ -31,7 +32,7 @@ export const Category = () => {
       <SectionTitle title="Manage Category" />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginBottom: 18 }}>
         <SearchBar value={search} onChange={setSearch} />
-        <ActionButton label="Create New Category" onClick={() => {}} />
+        <ActionButton label="Create New Category" onClick={() => navigate('/menu/category/add')} />
       </div>
       <TableHeader columns={['Category Id', 'Category Title', 'Image']} />
       {loading ? <Spinner /> : categories.length === 0 ? <EmptyState message="No Categories Found" /> : null}
@@ -46,6 +47,7 @@ export const FoodItems = () => {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
   const [toast, setToast] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() => {
     const fetch = async () => {
@@ -67,7 +69,7 @@ export const FoodItems = () => {
       <SectionTitle title="Manage Food Items" />
       <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, marginBottom: 18 }}>
         <SearchBar value={search} onChange={setSearch} />
-        <ActionButton label="Add New Item" onClick={() => {}} />
+        <ActionButton label="Add New Item" onClick={() => navigate('/menu/food-items/add')} />
       </div>
       {loading ? <Spinner /> : items.length === 0 ? <EmptyState message="No Food Items Found" /> : null}
       <Toast message={toast} />
